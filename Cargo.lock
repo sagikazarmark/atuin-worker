@@ -213,8 +213,8 @@ source = "git+https://github.com/atuinsh/atuin?tag=v18.24.4#b7ccdaf6b71f648d096d
 dependencies = [
  "async-stream",
  "async-trait",
- "atuin-common",
- "atuin-domain",
+ "atuin-common 18.24.4",
+ "atuin-domain 18.24.4",
  "atuin-vt100",
  "base64 0.22.1",
  "clap",
@@ -340,12 +340,72 @@ dependencies = [
 ]
 
 [[package]]
+name = "atuin-common"
+version = "18.26.0"
+source = "git+https://github.com/atuinsh/atuin?tag=v18.26.0#c5604ebfc65f122de773fa708156844e8a44270b"
+dependencies = [
+ "async-stream",
+ "base64 0.22.1",
+ "bytes",
+ "bytesize",
+ "colored",
+ "crypto_secretbox",
+ "derive_more",
+ "dirs",
+ "easy-cast",
+ "enum_dispatch",
+ "flume",
+ "fs-err",
+ "futures",
+ "getrandom 0.4.3",
+ "glob-match",
+ "humantime",
+ "i18n-embed",
+ "i18n-embed-fl",
+ "itertools",
+ "jiff 1.1.0",
+ "memchr",
+ "notify",
+ "notify-debouncer-full",
+ "num-traits",
+ "parking_lot",
+ "ref-cast",
+ "regex",
+ "rmp",
+ "rust-embed",
+ "rustix",
+ "rusty_paserk",
+ "rusty_paseto",
+ "schemars 1.2.3",
+ "secrecy",
+ "semver",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "shellexpand",
+ "shlex",
+ "strum 0.27.2",
+ "strum_macros 0.28.0",
+ "sysinfo",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tiny-bip39",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "typed-builder",
+ "url",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
 name = "atuin-domain"
 version = "18.24.4"
 source = "git+https://github.com/atuinsh/atuin?tag=v18.24.4#b7ccdaf6b71f648d096de24b66cc8c7821d73351"
 dependencies = [
  "async-trait",
- "atuin-common",
+ "atuin-common 18.24.4",
  "derive_more",
  "easy-cast",
  "http",
@@ -361,6 +421,36 @@ dependencies = [
  "strum_macros 0.28.0",
  "thiserror 2.0.21",
  "time",
+ "tokio",
+ "typed-builder",
+ "url",
+ "uuid",
+ "whoami",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "atuin-domain"
+version = "18.26.0"
+source = "git+https://github.com/atuinsh/atuin?tag=v18.26.0#c5604ebfc65f122de773fa708156844e8a44270b"
+dependencies = [
+ "async-trait",
+ "atuin-common 18.26.0",
+ "derive_more",
+ "easy-cast",
+ "http",
+ "jiff 1.1.0",
+ "parking_lot",
+ "reqwest",
+ "reqwest-middleware",
+ "secrecy",
+ "semver",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "strum 0.27.2",
+ "strum_macros 0.28.0",
+ "thiserror 2.0.21",
  "tokio",
  "typed-builder",
  "url",
@@ -395,7 +485,7 @@ name = "atuin-worker"
 version = "0.1.0"
 dependencies = [
  "atuin-client",
- "atuin-domain",
+ "atuin-domain 18.26.0",
  "base64 0.23.1",
  "bytes",
  "hmac 0.13.0",
@@ -2040,9 +2130,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ac703058abac89e5c39b0b879dce2b6b14a4ba36600c7e7e3d0c60a6883ef3c"
 dependencies = [
  "defmt",
- "jiff-core",
- "jiff-static",
- "jiff-tzdb-platform",
+ "jiff-core 0.1.2",
+ "jiff-static 0.2.39",
+ "jiff-tzdb-platform 0.1.3",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+dependencies = [
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
+ "jiff-tzdb-platform 1.0.0",
  "log",
  "portable-atomic",
  "portable-atomic-util",
@@ -2061,15 +2167,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "jiff-core"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+dependencies = [
+ "log",
+]
+
+[[package]]
 name = "jiff-static"
 version = "0.2.39"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6dc32470c67eb7d0e9ccb74303fa925313dc04cecb1aa048beaa6f391e36a93d"
 dependencies = [
- "jiff-core",
+ "jiff-core 0.1.2",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+dependencies = [
+ "jiff-core 1.1.0",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
 ]
 
 [[package]]
@@ -2079,12 +2206,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fa8377070c6bae868759445e5a77f66d84f0b72f3a054bfb00e6d038b8282da7"
 
 [[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
 name = "jiff-tzdb-platform"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "875a5a69ac2bab1a891711cf5eccbec1ce0341ea805560dcd90b7a2e925132e8"
 dependencies = [
- "jiff-tzdb",
+ "jiff-tzdb 0.1.9",
+]
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
+dependencies = [
+ "jiff-tzdb 1.0.0",
 ]
 
 [[package]]
@@ -3232,6 +3374,7 @@ dependencies = [
  "schemars_derive",
  "serde",
  "serde_json",
+ "url",
 ]
 
 [[package]]
@@ -3407,7 +3550,7 @@ dependencies = [
  "hex",
  "indexmap 1.9.3",
  "indexmap 2.14.2",
- "jiff",
+ "jiff 0.2.39",
  "schemars 0.9.0",
  "schemars 1.2.3",
  "serde_core",
