@@ -29,6 +29,12 @@ ignore = [
   # and sqlx-sqlite 0.9 caps it at <0.38, so it cannot be bumped until sqlx and
   # the pinned atuin tag move. Tests only open databases they create themselves.
   { id = "RUSTSEC-2026-0459", reason = "dev-only bundled SQLite, blocked by sqlx's <0.38 cap; not shipped" },
+  # Only the Atuin test crates pull these in. Revisit both when Atuin moves
+  # past rusty_paserk 0.5, which requires curve25519-dalek 4 and rusty_paseto 0.8.
+  # In dalek 4.1.3 the affected AVX-512 backend requires nightly; we use stable.
+  { id = "RUSTSEC-2026-0620", reason = "dev-only curve25519-dalek; affected backend not compiled on stable" },
+  # Only the core v4 APIs are enabled, not generic or batteries_included.
+  { id = "RUSTSEC-2026-0714", reason = "dev-only rusty_paseto; affected claim parsers not compiled" },
 ]
 
 [bans]
